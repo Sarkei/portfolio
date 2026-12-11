@@ -1,178 +1,180 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun, Menu, X } from 'lucide-react';
-import { Home } from './pages/Home';
-import { Lebenslauf } from './pages/Lebenslauf';
-import { Impressum, Datenschutz } from './pages/Legal';
-import { Projects } from './pages/Projects';
+import {
+  FileText,
+  FolderKanban,
+  Home as HomeIcon,
+  Mail,
+  Moon,
+  Scale,
+  Sun,
+  User,
+  Wrench,
+} from 'lucide-react';
 import { About } from './pages/About';
-import { Skills } from './pages/Skills';
+import { Home } from './pages/Home';
 import { Kontakt } from './pages/Kontakt';
-import { ProjectModal } from './components/ProjectModal';
-import { projects } from './data/projects';
+import { Datenschutz, Impressum } from './pages/Legal';
+import { Lebenslauf } from './pages/Lebenslauf';
+import { ProjectDetail } from './pages/ProjectDetail';
+import { Projects } from './pages/Projects';
+import { Skills } from './pages/Skills';
+import { person } from './data/site';
+import { gehe, parseRoute, reiterFuer, routeHref, zurueck, type Route } from './lib/route';
 import { useReveal, useTheme } from './lib/ui';
 
-export type NavTarget = { label: string; to?: string; section?: string };
+type Ziel = { route: Route; label: string; nr: string; icon: typeof HomeIcon };
 
-function currentRoute() {
-  const hash = window.location.hash.replace(/^#/, '');
-  if (hash.startsWith('/ueber-mich')) return '/ueber-mich';
-  if (hash.startsWith('/skills')) return '/skills';
-  if (hash.startsWith('/kontakt')) return '/kontakt';
-  if (hash.startsWith('/projekte')) return '/projekte';
-  if (hash.startsWith('/lebenslauf')) return '/lebenslauf';
-  if (hash.startsWith('/impressum')) return '/impressum';
-  if (hash.startsWith('/datenschutz')) return '/datenschutz';
-  return '/';
-}
-
-const nav: NavTarget[] = [
-  { label: 'Start', to: '/' },
-  { label: 'Über mich', to: '/ueber-mich' },
-  { label: 'Skills', to: '/skills' },
-  { label: 'Projekte', to: '/projekte' },
-  { label: 'Lebenslauf', to: '/lebenslauf' },
-  { label: 'Kontakt', to: '/kontakt' },
+const ziele: Ziel[] = [
+  { route: { name: 'start' }, label: 'Start', nr: '01', icon: HomeIcon },
+  { route: { name: 'projekte' }, label: 'Projekte', nr: '02', icon: FolderKanban },
+  { route: { name: 'ueber' }, label: 'Über mich', nr: '03', icon: User },
+  { route: { name: 'skills' }, label: 'Skills', nr: '04', icon: Wrench },
+  { route: { name: 'lebenslauf' }, label: 'Lebenslauf', nr: '05', icon: FileText },
+  { route: { name: 'kontakt' }, label: 'Kontakt', nr: '06', icon: Mail },
 ];
+
+const tabZiele = ziele.filter((z) => z.route.name !== 'lebenslauf');
 
 export default function App() {
   const { theme, toggle } = useTheme();
-  const [route, setRoute] = useState(currentRoute);
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [route, setRoute] = useState<Route>(() => parseRoute());
+  const aktiv = reiterFuer(route);
 
-  useReveal(route);
+  useReveal(routeHref(route));
 
   useEffect(() => {
     const onHash = () => {
-      setRoute(currentRoute());
-      setMenuOpen(false);
+      setRoute(parseRoute());
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [route]);
+    const titel =
+      route.name === 'start'
+        ? `${person.name} — Anwendungsentwicklung`
+        : `${ziele.find((z) => z.route.name === aktiv)?.label ?? 'Projekte'} — ${person.name}`;
+    document.title = titel;
+  }, [route, aktiv]);
 
-  /** Springt zu einem Abschnitt — auch wenn gerade die Projektseite offen ist. */
-  const goTo = (target: NavTarget) => {
-    setMenuOpen(false);
-    if (target.to) {
-      const next = target.to;
-      window.location.hash = next === '/' ? '#/' : `#${next}`;
-      setRoute(next);
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    if (route !== '/') {
-      window.location.hash = '#/';
-      setRoute('/');
-    }
-    window.setTimeout(() => {
-      const el = document.getElementById(target.section ?? 'start');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 140);
-  };
-
-  const openProject = (id: string) => setOpenId(id);
-  const project = openId ? projects.find((p) => p.id === openId) : null;
+  const wechsle = (ziel: Ziel) => gehe(ziel.route);
 
   return (
-    <div className="grain relative min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-5 py-3">
-          <button onClick={() => goTo({ label: 'Start', section: 'start' })} className="flex items-center gap-2.5 text-left">
-            <img
-              src="/portrait-128.png"
-              alt="Porträt von Tim Nagraszus"
-              width={44}
-              height={44}
-              className="h-11 w-11 rounded-full object-cover ring-2 ring-line ring-offset-2 ring-offset-paper"
-            />
-            <span className="font-serif text-[15px] leading-tight">
-              Tim Nagraszus
-              <span className="block font-sans text-[11px] uppercase tracking-[0.14em] text-muted">
-                Anwendungsentwicklung
-              </span>
+    <div className="app">
+      <aside className="sidebar">
+        <div className="bahn">
+          <button className="bahn__person" onClick={() => gehe({ name: 'start' })}>
+            <img className="bahn__bild" src="/portrait-128.png" alt="Porträt von Tim Nagraszus" width={44} height={44} />
+            <span>
+              <span className="bahn__name">{person.name}</span>
+              <span className="bahn__rolle">Anwendungsentwicklung</span>
             </span>
           </button>
 
-          <nav className="hidden items-center gap-1 md:flex">
-            {nav.map((n) => (
+          <nav className="bahn__nav" aria-label="Hauptnavigation">
+            {ziele.map((z) => (
               <button
-                key={n.label}
-                onClick={() => goTo(n)}
-                className={`rounded-full px-3 py-1.5 text-sm transition hover:text-ink ${
-                  (n.to === '/' ? route === '/' : n.to === route) ? 'bg-accent-soft text-on-accent-soft' : 'text-muted'
-                }`}
+                key={z.label}
+                className="bahn__link"
+                aria-current={aktiv === z.route.name ? 'page' : undefined}
+                onClick={() => wechsle(z)}
               >
-                {n.label}
+                <span className="bahn__nr">{z.nr}</span>
+                <z.icon size={16} strokeWidth={1.8} />
+                {z.label}
               </button>
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={toggle}
-              className="rounded-full border border-line p-2 text-muted transition hover:text-ink"
-              aria-label={theme === 'dark' ? 'Helles Design' : 'Dunkles Design'}
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-            <button
-              onClick={() => setMenuOpen((v) => !v)}
-              className="rounded-full border border-line p-2 text-muted transition hover:text-ink md:hidden"
-              aria-label="Menü"
-            >
-              {menuOpen ? <X size={16} /> : <Menu size={16} />}
-            </button>
+          <div className="bahn__fuss">
+            <hr className="kante" />
+            <p className="bahn__stand">
+              <span className="punkt" />
+              offen für Projekte
+            </p>
+            <div className="bahn__nav">
+              <button className="bahn__link" onClick={toggle} aria-label={theme === 'dark' ? 'Helles Design' : 'Dunkles Design'}>
+                {theme === 'dark' ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+                {theme === 'dark' ? 'Helles Design' : 'Dunkles Design'}
+              </button>
+              <button className="bahn__link" onClick={() => gehe({ name: 'impressum' })}>
+                <Scale size={16} strokeWidth={1.8} />
+                Impressum
+              </button>
+            </div>
           </div>
         </div>
+      </aside>
 
-        {menuOpen && (
-          <nav className="border-t border-line bg-paper px-5 py-3 md:hidden">
-            <div className="flex flex-col">
-              {nav.map((n) => (
-                <button
-                  key={n.label}
-                  onClick={() => goTo(n)}
-                  className="rounded-lg px-2 py-2 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
-                >
-                  {n.label}
-                </button>
-              ))}
-            </div>
-          </nav>
-        )}
+      <header className="kopf">
+        <button
+          className="kopf__marke"
+          onClick={() => gehe({ name: 'start' })}
+          style={{ border: 0, background: 'none', padding: 0, cursor: 'pointer', color: 'inherit' }}
+        >
+          <img className="bahn__bild" src="/portrait-128.png" alt="" width={32} height={32} style={{ width: 32, height: 32 }} />
+          <span className="marke__text">
+            <span className="marke__name">{person.name}</span>
+            <span className="marke__rolle">Anwendungsentwicklung</span>
+          </span>
+        </button>
+        <div className="kopf__aktionen">
+          <button className="btn btn--icon btn--leise" onClick={toggle} aria-label={theme === 'dark' ? 'Helles Design' : 'Dunkles Design'}>
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+        </div>
       </header>
 
-      <div className="relative z-10">
-        {route === '/ueber-mich' && <About />}
-        {route === '/skills' && <Skills />}
-        {route === '/kontakt' && <Kontakt />}
-        {route === '/projekte' && <Projects onOpenProject={openProject} />}
-        {route === '/lebenslauf' && <Lebenslauf onBack={() => goTo({ label: 'Start', section: 'start' })} />}
-        {route === '/impressum' && <Impressum onBack={() => goTo({ label: 'Start', section: 'start' })} />}
-        {route === '/datenschutz' && <Datenschutz onBack={() => goTo({ label: 'Start', section: 'start' })} />}
-        {route === '/' && <Home onOpenProject={openProject} />}
+      <main className="inhalt">
+        {route.name === 'start' && <Home />}
+        {route.name === 'projekte' && <Projects />}
+        {route.name === 'projekt' && <ProjectDetail id={route.id} />}
+        {route.name === 'ueber' && <About />}
+        {route.name === 'skills' && <Skills />}
+        {route.name === 'lebenslauf' && <Lebenslauf onBack={() => zurueck('#/')} />}
+        {route.name === 'kontakt' && <Kontakt />}
+        {route.name === 'impressum' && <Impressum onBack={() => zurueck('#/')} />}
+        {route.name === 'datenschutz' && <Datenschutz onBack={() => zurueck('#/')} />}
 
-        <footer className="border-t border-line bg-surface-2">
-          <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <p>© {new Date().getFullYear()} Tim Nagraszus</p>
-              <button onClick={() => goTo({ label: 'Lebenslauf', to: '/lebenslauf' })} className="hover:text-ink">Lebenslauf</button>
-              <button onClick={() => goTo({ label: 'Impressum', to: '/impressum' })} className="hover:text-ink">Impressum</button>
-              <button onClick={() => goTo({ label: 'Datenschutz', to: '/datenschutz' })} className="hover:text-ink">Datenschutz</button>
+        <footer className="fuss">
+          <div className="fuss__innen">
+            <div>
+              <p style={{ margin: 0 }}>© {new Date().getFullYear()} {person.name}</p>
+              <p className="fuss__klein" style={{ marginTop: 4 }}>
+                React, TypeScript, eigenes Blech. Stand {person.updated}.
+              </p>
             </div>
-            <p className="text-xs">
-              Gebaut mit React, TypeScript und Tailwind CSS — gehostet auf eigener Infrastruktur.
-            </p>
+            <div className="fuss__links">
+              <button onClick={() => gehe({ name: 'kontakt' })}>Kontakt</button>
+              <button onClick={() => gehe({ name: 'lebenslauf' })}>Lebenslauf</button>
+              <a href="/lebenslauf.pdf" target="_blank" rel="noreferrer">
+                PDF
+              </a>
+              <a href={person.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              <button onClick={() => gehe({ name: 'impressum' })}>Impressum</button>
+              <button onClick={() => gehe({ name: 'datenschutz' })}>Datenschutz</button>
+            </div>
           </div>
         </footer>
-      </div>
+      </main>
 
-      {project && <ProjectModal project={project} onClose={() => setOpenId(null)} />}
+      <nav className="tabbar" aria-label="Navigation">
+        {tabZiele.map((z) => (
+          <button
+            key={z.label}
+            className="tab"
+            aria-current={aktiv === z.route.name ? 'page' : undefined}
+            onClick={() => wechsle(z)}
+          >
+            <z.icon size={21} strokeWidth={1.9} />
+            {z.label}
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }

@@ -1,25 +1,31 @@
 import type { ReactNode } from 'react';
 
-/** Gemeinsamer Kopf für Unterseiten: Label, Titel, Einleitung. */
+/** Kopf einer Unterseite: Kapitelnummer, Titel, Einleitung. */
 export function PageHeader({
+  nr,
   label,
   title,
   intro,
   children,
 }: {
+  nr?: string;
   label: string;
   title: string;
   intro: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <header className="mx-auto max-w-[1360px] px-5 pb-4 pt-12">
-      <p className="reveal inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-        {label}
-      </p>
-      <h1 className="reveal mt-5 font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
-      <div className="reveal mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</div>
+    <header className="seite__kopf" style={{ flexDirection: 'column', gap: 'var(--raum-3)' }}>
+      <div className="kapitel__kopf">
+        {nr && <span className="kapitel__nr">{nr}</span>}
+        <span className="rolle">{label}</span>
+      </div>
+      <h1 className="display" style={{ fontSize: 'clamp(2.1rem, 5vw, 3.1rem)', maxWidth: '24ch' }}>
+        {title}
+      </h1>
+      <div className="prosa reveal" style={{ fontSize: 'var(--text-m)' }}>
+        {intro}
+      </div>
       {children}
     </header>
   );

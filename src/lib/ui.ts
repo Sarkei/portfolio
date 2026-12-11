@@ -24,20 +24,19 @@ export function useTheme() {
 }
 
 /**
- * Blendet Elemente beim Scrollen ein.
+ * Blendet `.reveal`-Elemente ein, sobald sie ins Bild kommen.
  *
- * Wichtig: der Beobachter wird nur bei einem Wechsel von `key` (Route) neu aufgesetzt,
- * nicht nach jedem Render — sonst wird er sofort wieder getrennt und kein Element wird
- * jemals sichtbar. Zusätzlich gibt es ein Sicherheitsnetz: was nach 800 ms noch nicht
- * eingeblendet ist, wird sichtbar geschaltet, damit Inhalt nie unsichtbar hängen bleibt.
+ * Der Beobachter wird nur bei einem Wechsel von `key` (Route) neu aufgesetzt,
+ * nicht nach jedem Render. Nach 700 ms wird alles sichtbar geschaltet, damit
+ * bei fehlendem Beobachter oder schnellem Scrollen nichts unsichtbar hängt.
  */
 export function useReveal(key: string) {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)'));
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal:not(.ist-sichtbar)'));
     if (els.length === 0) return;
 
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'));
+      els.forEach((el) => el.classList.add('ist-sichtbar'));
       return;
     }
 
@@ -45,18 +44,18 @@ export function useReveal(key: string) {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.classList.add('ist-sichtbar');
             io.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.04 },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.03 },
     );
     els.forEach((el) => io.observe(el));
 
     const fallback = window.setTimeout(() => {
-      els.forEach((el) => el.classList.add('is-visible'));
-    }, 800);
+      els.forEach((el) => el.classList.add('ist-sichtbar'));
+    }, 700);
 
     return () => {
       window.clearTimeout(fallback);

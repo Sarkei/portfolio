@@ -62,22 +62,22 @@ function Footer({ note, page }: { note: string; page: string }) {
 
 export function Lebenslauf({ onBack }: { onBack: () => void }) {
   return (
-    <main className="mx-auto max-w-[210mm] px-4 pb-20 pt-8 sm:px-0">
+    <div className="seite" style={{ maxWidth: '210mm', marginInline: 'auto' }}>
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
-        <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+        <button onClick={onBack} className="zurueck">
           <ArrowLeft size={15} /> Zurück
         </button>
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm transition hover:border-accent/50"
+            className="btn btn--zweit"
           >
             <Printer size={15} /> Drucken
           </button>
           <a
             href="/lebenslauf.pdf?v=2026-11-13c"
             download="Lebenslauf_Tim_Nagraszus.pdf"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:opacity-90"
+            className="btn btn--primar"
           >
             <Download size={15} /> PDF herunterladen
           </a>
@@ -218,6 +218,6 @@ export function Lebenslauf({ onBack }: { onBack: () => void }) {
 
         <Footer note="Projekte" page="Seite 3 von 3" />
       </article>
-    </main>
+    </div>
   );
 }

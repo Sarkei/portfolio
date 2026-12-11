@@ -3,13 +3,13 @@ import { person } from '../data/site';
 
 export function Impressum({ onBack }: { onBack: () => void }) {
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-20 pt-10">
-      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink print:hidden">
+    <div className="seite" style={{ maxWidth: '44rem' }}>
+      <button onClick={onBack} className="zurueck print:hidden">
         <ArrowLeft size={15} /> Zurück
       </button>
-      <h1 className="mt-4 font-serif text-3xl">Impressum</h1>
+      <h1 className="display" style={{ fontSize: 'var(--text-2xl)' }}>Impressum</h1>
 
-      <div className="mt-6 space-y-6 rounded-2xl border border-line bg-surface p-6 text-[15px] leading-relaxed sm:p-8">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--raum-5)', fontSize: 'var(--text-s)', lineHeight: 1.7, maxWidth: '40rem' }}>
         <section>
           <h2 className="text-xs uppercase tracking-[0.16em] text-muted">Angaben zum Anbieter</h2>
           <p className="mt-2">
@@ -63,19 +63,19 @@ export function Impressum({ onBack }: { onBack: () => void }) {
           </p>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 
 export function Datenschutz({ onBack }: { onBack: () => void }) {
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-20 pt-10">
-      <button onClick={onBack} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink print:hidden">
+    <div className="seite" style={{ maxWidth: '44rem' }}>
+      <button onClick={onBack} className="zurueck print:hidden">
         <ArrowLeft size={15} /> Zurück
       </button>
-      <h1 className="mt-4 font-serif text-3xl">Datenschutz</h1>
+      <h1 className="display" style={{ fontSize: 'var(--text-2xl)' }}>Datenschutz</h1>
 
-      <div className="mt-6 space-y-6 rounded-2xl border border-line bg-surface p-6 text-[15px] leading-relaxed sm:p-8">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--raum-5)', fontSize: 'var(--text-s)', lineHeight: 1.7, maxWidth: '40rem' }}>
         <section>
           <h2 className="text-xs uppercase tracking-[0.16em] text-muted">Verantwortlicher</h2>
           <p className="mt-2">
@@ -147,6 +147,6 @@ export function Datenschutz({ onBack }: { onBack: () => void }) {
           </p>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

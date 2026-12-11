@@ -1,4 +1,24 @@
 @import 'tailwindcss';
+@import './design/tokens.css';
+@import './design/ui.css';
+@import './design/portfolio.css';
+
+/*
+  Altnamen für die Seiten, die noch Tailwind-Klassen tragen (Lebenslauf, Recht).
+  Sie zeigen auf dieselben Tokens, damit eine Palette für alles gilt.
+*/
+:root {
+  --paper: var(--grund);
+  --surface: var(--flaeche);
+  --surface-2: var(--flaeche-2);
+  --ink: var(--tinte);
+  --muted: var(--tinte-2);
+  --line: var(--linie);
+  --accent: var(--akzent);
+  --accent-ink: var(--akzent-tinte);
+  --on-accent: var(--auf-akzent);
+  --on-accent-soft: var(--akzent-tinte);
+}
 
 @theme {
   --color-paper: var(--paper);
@@ -12,116 +32,25 @@
   --color-accent-ink: var(--accent-ink);
   --color-on-accent-soft: var(--on-accent-soft);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
-}
-
-:root {
-  /* Hintergrund: zwei neutrale Grautöne, Karten bleiben grünlich/weiß */
-  --paper: #eceff0;
-  --surface: #ffffff;
-  --surface-2: #e2e6e5;
-  --ink: #16241c;
-  --muted: #55635c;
-  --line: #dfe3e1;
-  --accent: #2f7d5a;
-  --accent-soft: #e6f1eb;
-  --accent-ink: #123a28;
-  --on-accent-soft: #123a28;
-  --on-accent: #ffffff;
-  color-scheme: light;
-}
-
-[data-theme='dark'] {
-  /* Hintergrund: zwei neutrale Grautöne, Karten bleiben dunkelgrün */
-  --paper: #101312;
-  --surface: #16211c;
-  --surface-2: #1b1e1d;
-  --ink: #e9edeb;
-  --muted: #a4aaa7;
-  --line: #2b2f2d;
-  --accent: #4fbf8b;
-  --accent-soft: rgb(79 191 139 / 0.14);
-  --accent-ink: #b9e8d0;
-  --on-accent-soft: #cfe6d8;
-  --on-accent: #0b1710;
-  color-scheme: dark;
+  --font-sans: var(--schrift-sans);
+  --font-serif: var(--schrift-serif);
+  --font-mono: var(--schrift-mono);
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  background: var(--grund);
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--on-accent-soft);
-}
-
-/* Ruhiger Papier-Look: feine Körnung nur im hellen Theme */
-.grain::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.35;
-  background-image: radial-gradient(var(--line) 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
-}
-
-[data-theme='dark'] .grain::before {
-  opacity: 0.12;
-}
-
-.hairline {
-  border-color: var(--line);
-}
-
-/* Einblenden beim Scrollen */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+  background: var(--akzent-soft);
+  color: var(--akzent-tinte);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Bild-Rahmen wie ein Gerät */
-.device-frame {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: 0 18px 40px -28px rgba(12, 30, 20, 0.45);
-}
-
-/* Scrollbar für die Screenshot-Leiste */
-.shots-scroll::-webkit-scrollbar {
-  height: 8px;
-}
-.shots-scroll::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 999px;
 }
 
 /* --- Druckansicht: Lebenslauf als A4 --- */
@@ -156,7 +85,10 @@ body {
   header.sticky,
   nav,
   footer,
-  .no-print {
+  .no-print,
+  .tabbar,
+  .sidebar,
+  .kopf {
     display: none !important;
   }
 
