@@ -1,76 +1,117 @@
 # Portfolio — Tim Nagraszus
 
-Persönliche Portfolio-Website für Bewerbungen und Kundenanfragen: eine Startseite mit
-Über-mich, Werdegang und Schwerpunkten sowie ein Projektbereich mit Beschreibung, Technik
-und Bildschirmfotos aus Desktop- und Mobilansicht.
+Meine Bewerbungs- und Projektseite: eine statische Seite, die zeigt, was ich baue — mit
+Bildschirmfotos aus den laufenden Anwendungen, nicht mit Platzhaltern.
 
-Live: **https://portfolio.nas-timgreen.com**
+**Live: [portfolio.nas-timgreen.com](https://portfolio.nas-timgreen.com)**
 
-## Inhalt
+![Startseite, dunkles Design](docs/bilder/startseite-desktop-dunkel.png)
 
-- **Startseite** — Kurzvorstellung, Kennzahlen, Über mich, eingesetzte Technologien,
-  Arbeitsweise, Kontakt.
-- **Projekte** (`#/projekte`) — neun eigene Anwendungen, filterbar nach Art. Jede Karte öffnet
-  eine Detailansicht mit Problem, Funktionen, Technik, Kennzahlen und Umschalter
-  Desktop/Mobil für die Bildschirmfotos.
-- **Hell/Dunkel** — Umschalter in der Kopfzeile, Wahl wird im `localStorage` gemerkt.
-- **Mobil** — eigene Navigation, Karten einspaltig, Screenshots als Geräterahmen.
+## Was die Seite kann
+
+| Bereich | Was drin steht |
+| --- | --- |
+| **Start** | Kurzvorstellung, gerechnete Kennzahlen (Projekte, Dauerbetrieb, Web-Apps, Ausbildungsjahr), ausgewählte Projekte, eingesetzte Technik, Kontaktzeile |
+| **Projekte** | Alle eigenen Anwendungen, filterbar nach Art; jede Karte führt auf eine eigene Seite `#/projekte/<id>` |
+| **Projekt-Detail** | Problem, Funktionen, Technik, Kennzahlen und Umschalter Desktop/Mobil für die Bildschirmfotos |
+| **Über mich** | Werdegang mit Stationen, Schwerpunkte, Arbeitsweise |
+| **Skills** | Technologien nach Bereich, jeweils mit dem, was ich damit gebaut habe |
+| **Lebenslauf** | Werdegang als Seite plus PDF zum Herunterladen |
+| **Kontakt** | E-Mail, GitHub, direkter Weg in die Projekt-Demos |
+| **Impressum, Datenschutz** | Rechtstexte; die Seite setzt keine Cookies und lädt nichts von Drittanbietern |
+
+Dazu: Hell/Dunkel-Umschalter (Wahl bleibt im Browser gespeichert), Tastaturbedienung,
+sauberes Druckbild für den Lebenslauf und eine eigene Mobilansicht mit Leiste am unteren Rand.
+
+<p>
+  <img src="docs/bilder/startseite-desktop-hell.png" alt="Startseite, helles Design" width="49%">
+  <img src="docs/bilder/projekte-desktop-dunkel.png" alt="Projektübersicht" width="49%">
+</p>
+
+![Projekt-Detailseite](docs/bilder/projekt-detail-desktop-hell.png)
+
+<img src="docs/bilder/startseite-mobil-hell.png" alt="Startseite auf dem Handy" width="300">
 
 ## Technik
 
-Vite + React 19 + TypeScript + Tailwind 4, vollständig statisch gebaut (kein Server, keine
-Datenbank). Ausgeliefert über nginx im Docker-Container, öffentlich über Cloudflare Tunnel.
+Vite, React 19, TypeScript, Tailwind 4 als Utility-Schicht über einem eigenen Tokens-Kit.
+Vollständig statisch: kein Server, keine Datenbank, kein Tracking. Ausgeliefert von nginx,
+öffentlich über einen Cloudflare Tunnel.
 
 ```
 src/
-  App.tsx            Kopfzeile, Hash-Router (#/, #/projekte), Theme, Modal
-  pages/Home.tsx     Startseite
-  pages/Projects.tsx Projektübersicht mit Filtern
-  components/        ProjectCard, ProjectModal, Cover
-  data/projects.ts   alle Projektinhalte an einer Stelle
-public/shots/        Bildschirmfotos (Desktop 2880 px, Mobil 780 px breit)
+  App.tsx              Rahmen, Hash-Router, Theme, Navigation
+  pages/               Home, Projects, ProjectDetail, About, Skills, Lebenslauf, Kontakt, Legal
+  components/          ProjectCard, Cover, PageHeader
+  data/projects.ts     alle Projektinhalte an einer Stelle
+  data/cv.ts           Werdegang und Lebenslauf
+  data/site.ts         Person, Kontakt, Impressum
+  design/tokens.css    Farben, Schrift, Abstände, Radien, Schatten
+  design/ui.css        Bausteine (Karten, Knöpfe, Abschnitte)
+  design/portfolio.css seitenspezifische Layouts (Bahn links, Tabbar unten)
+public/shots/          Bildschirmfotos der vorgestellten Apps (WebP)
+public/lebenslauf.pdf  Lebenslauf zum Herunterladen
 ```
+
+## Inhalte ändern
+
+Alle Texte und Projektangaben stehen in `src/data/`. Ein Projekt braucht `title`, `subtitle`,
+`summary`, `problem`, `features`, `stack`, `highlights` und optional `shots`:
+
+```ts
+shots: { desktop: '/shots/meal-desktop.webp', mobile: '/shots/meal-mobile.webp' }
+```
+
+Ohne Bild bekommt ein Projekt automatisch ein gestaltetes Cover mit Symbol und Stack-Chips.
+
+**Bild und Text eines Projekts werden immer zusammen mit der App gepflegt:** sobald sich an einer
+Anwendung etwas ändert (Design, Funktionen, Version), kommen hier neue Bildschirmfotos und ein
+aktueller Beschreibungstext hin. Das Portfolio zeigt nie einen älteren Stand als die App selbst.
 
 ## Entwicklung
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # dist/
+npm run dev      # http://localhost:5173
+npm run build    # dist/
 ```
 
-## Deployment
+## Ausliefern
 
-```bash
-docker build -t portfolio:1.0 .
-docker run -d --name portfolio --network cloudflare-tunnel-net \
-  -p 22228:80 --restart unless-stopped portfolio:1.0
-```
-
-Route: `portfolio.nas-timgreen.com → http://portfolio:80` (Cloudflare Tunnel, DNS per
-`/opt/data/scripts/cloudflare_routes.py`).
-
-Auf der NAS wird ohne Buildx gebaut: statische Dateien in einen nginx-Container kopieren.
+Die Seite läuft als statischer Ordner im nginx-Container, eingebunden aus
+`/volume1/docker/configs/portfolio/html`. Deploy ist deshalb Kopieren, kein Image-Bau:
 
 ```bash
 npm run build
-docker cp dist/. portfolio:/usr/share/nginx/html/
-docker restart portfolio
+cp -r dist/. /volume1/docker/configs/portfolio/html/
 ```
 
-## Projektinhalte ändern
+Kein Neustart nötig, nginx liest die Dateien direkt. Vorher den Altstand sichern:
 
-Alle Texte stehen in `src/data/projects.ts`. Ein Eintrag braucht `title`, `subtitle`,
-`summary`, `problem`, `features`, `stack`, `highlights` und optional `shots`:
-
-```ts
-shots: { desktop: '/shots/meal-desktop.png', mobile: '/shots/meal-mobile.png' }
+```bash
+tar czf /volume1/docker/configs/portfolio/html.bak-$(date +%Y%m%d-%H%M).tgz \
+  -C /volume1/docker/configs/portfolio html
 ```
 
-Projekte ohne Bild bekommen automatisch ein gestaltetes Cover mit Icon und Stack-Chips.
+Route: `portfolio.nas-timgreen.com → http://portfolio:80` (Cloudflare Tunnel).
 
-## Bildschirmfotos
+## Bildschirmfotos erneuern
 
-Aufgenommen aus den laufenden Instanzen (1440 × 900 Desktop, 390 × 844 Mobil), danach auf
-den Inhaltsbereich zugeschnitten und als PNG gespeichert. Originale liegen ungeschnitten in
-`public/shots/full/`.
+Aufgenommen aus der laufenden Seite mit Playwright (Chromium), Handy 390 × 844 bei doppelter
+Pixeldichte, Desktop 1440 × 900, jeweils hell und dunkel:
+
+```bash
+node scripts/screenshots.mjs                                   # Live-Seite
+BASIS=http://localhost:4173 node scripts/screenshots.mjs       # gegen `npm run preview`
+```
+
+Die Bilder in `docs/bilder/` sind Aufnahmen ohne Zuschnitt; die Kacheln in `public/shots/` sind
+die zugeschnittenen Fassungen für die Projektkarten.
+
+## Grenzen
+
+- Kein Kontaktformular und kein Backend — Kontakt läuft über `mailto:` und GitHub.
+- Impressum und Datenschutz sind ohne vollständige Anschrift formuliert und vor echtem Einsatz
+  rechtlich zu prüfen.
+- Der Hash-Router (`#/projekte/...`) braucht keine Serverregeln, dafür stehen die Pfade nicht
+  sauber in Suchmaschinen.
