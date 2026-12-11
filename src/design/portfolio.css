@@ -986,3 +986,9 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Porträt: im dunklen Design eine Spur ruhiger, damit das helle Foto nicht blendet */
+[data-theme='dark'] .hero__portrait,
+[data-theme='dark'] .bahn__bild {
+  filter: brightness(0.88) contrast(1.02) saturate(0.9);
+}
