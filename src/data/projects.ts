@@ -18,7 +18,17 @@ export type Project = {
   shots?: Shot;
   repo?: string;
   demo?: string;
-  coverIcon: 'calendar' | 'target' | 'car' | 'folder' | 'sparkles' | 'dumbbell' | 'wallet' | 'gamepad' | 'bot';
+  coverIcon:
+    | 'calendar'
+    | 'target'
+    | 'car'
+    | 'folder'
+    | 'sparkles'
+    | 'dumbbell'
+    | 'wallet'
+    | 'gamepad'
+    | 'trophy'
+    | 'bot';
 };
 
 export const categories: { id: Category | 'all'; label: string }[] = [
@@ -208,6 +218,66 @@ export const projects: Project[] = [
     shots: { desktop: '/shots/fitness-desktop.webp', mobile: '/shots/fitness-mobile.webp' },
     demo: 'https://demo-fitness.nas-timgreen.com/',
     coverIcon: 'dumbbell',
+  },
+  {
+    id: 'eishockey',
+    title: 'Eishockey',
+    subtitle: 'DEL2, DEL und NHL in einer App',
+    category: 'web',
+    year: '2026',
+    status: 'live',
+    summary:
+      'Spielplan, Tabelle und Live-Ergebnisse für DEL2, DEL und NHL — mit Lieblingsverein, Zonen in der Tabelle, News, Kalender-Abo und Push, wenn das eigene Spiel beginnt.',
+    problem:
+      'Die offiziellen Apps zeigen Werbung, decken eine Liga ab und lassen die NHL außen vor. Diese App bündelt alle drei Wettbewerbe, kennt den eigenen Verein und meldet Anpfiff und Tore aus der eigenen Instanz.',
+    features: [
+      'Startseite mit Tabellenplatz, nächstem Spiel, letzten Ergebnissen und News des Lieblingsvereins',
+      'Live-Spiele mit Uhr, Dritteln, Torschützen, Strafen und Torschüssen — Zustand je Partie gerechnet, nicht aus Feldvorhandensein gelesen',
+      'Tabelle mit Playoff-, Pre-Playoff- und Playdown-Zonen; Umschalter nur, wenn ein Spiel die Zahlen verändern kann',
+      'Ergebnisse mit Richtung und Gegnernamen aus Sicht des eigenen Vereins',
+      'Kalender-Abo (ICS) und Web-Push für Anpfiff und Ergebnisse, ohne Drittanbieter',
+      'Quellen del-2.org, penny-del.org und nhl.com, serverseitig zwischengespeichert',
+    ],
+    stack: ['React 19', 'TypeScript', 'Express', 'PostgreSQL', 'Web Push', 'Docker', 'Android-Widgets'],
+    highlights: [
+      { label: 'Wettbewerbe', value: '3' },
+      { label: 'Widgets', value: '2' },
+      { label: 'Live-Takt', value: '15 s' },
+    ],
+    shots: { desktop: '/shots/eishockey-desktop.webp', mobile: '/shots/eishockey-mobile.webp' },
+    demo: 'https://eishockey.nas-timgreen.com/',
+    repo: 'https://github.com/Sarkei/icehockey',
+    coverIcon: 'trophy',
+  },
+  {
+    id: 'scoretab',
+    title: 'ScoreTab',
+    subtitle: 'Punktezähler für den Spieleabend',
+    category: 'web',
+    year: '2026',
+    status: 'live',
+    summary:
+      'Punktezähler für Karten- und Brettspiele: Spieler und Gruppen, Regel-Vorlagen, Rundenmatrix mit Zwischenständen, Siegerermittlung, Historie und Bestenliste — offline nutzbar.',
+    problem:
+      'Wer Kniffel, Wizard oder Doppelkopf mit mehreren Tischen spielt, führt sonst drei Zettel. ScoreTab kennt die Gewinnregeln, mehrere parallele Partien, Team-Modus und rechnet die Rangliste selbst.',
+    features: [
+      'Regel-Vorlagen: höchste oder niedrigste Punktzahl gewinnt, Zielpunkt, Rundenlimit, Einzel- oder Teammodus',
+      'Rundenmatrix mit Zwischensummen, Rangliste mit Medaillen und Vorzeichen-Umschalter je Feld',
+      'Eingabe per Tab/Enter, auf Touch-Geräten mit eigenem Zahlenpad inklusive Minus',
+      'Mehrere aktive Spiele parallel, pausierte Runden fortsetzbar',
+      'Historie mit Filtern und Rundendetails, Bestenliste mit Winrate und Ø Punkten',
+      'Offline nutzbar: der Stand liegt lokal und wird zusätzlich zum Server geschrieben',
+    ],
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind 4', 'Express', 'SQLite', 'Docker'],
+    highlights: [
+      { label: 'Bereiche', value: '6' },
+      { label: 'Spieler', value: '2 – 8' },
+      { label: 'Modus', value: 'offline' },
+    ],
+    shots: { desktop: '/shots/score-desktop.webp', mobile: '/shots/score-mobile.webp' },
+    demo: 'https://score.nas-timgreen.com/',
+    repo: 'https://github.com/Sarkei/score',
+    coverIcon: 'gamepad',
   },
   {
     id: 'budget-tracker',

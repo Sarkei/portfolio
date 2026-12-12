@@ -8,6 +8,7 @@ import {
   Dumbbell,
   Wallet,
   Bot,
+  Trophy,
 } from 'lucide-react';
 import type { Project } from '../data/projects';
 
@@ -20,6 +21,7 @@ const icons = {
   dumbbell: Dumbbell,
   wallet: Wallet,
   gamepad: Gamepad2,
+  trophy: Trophy,
   bot: Bot,
 };
 

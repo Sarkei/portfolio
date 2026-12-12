@@ -12,8 +12,9 @@
 
 set -euo pipefail
 
+# Pfad ist der **Host**-Pfad: docker löst ihn im Daemon auf, nicht im Agent-Container.
+# /host/... wäre falsch — dort legt Docker still ein leeres Verzeichnis an.
 ZIEL="${ZIEL:-/volume1/docker/configs/portfolio}"
-[ -d "$ZIEL" ] || ZIEL="/host/configs/portfolio"
 BAU_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 cd "$BAU_DIR"
