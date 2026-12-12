@@ -1,0 +1,45 @@
+{
+  "basis": "https://demo-mealplanner.nas-timgreen.com",
+  "aus": "/app/.tmp-shots/bilder/meal",
+  "themeSchluessel": "mealplanner.theme",
+  "login": {
+    "pfad": "/api/auth/demo",
+    "methode": "GET",
+    "tokenFeld": "token",
+    "tokenSchluessel": "mealplanner.token"
+  },
+  "faelle": [
+    {
+      "name": "desktop-hell",
+      "pfad": "/#/week",
+      "schema": "light",
+      "breite": 1440,
+      "hoehe": 900,
+      "mobil": false
+    },
+    {
+      "name": "desktop-dunkel",
+      "pfad": "/#/week",
+      "schema": "dark",
+      "breite": 1440,
+      "hoehe": 900,
+      "mobil": false
+    },
+    {
+      "name": "mobil-hell",
+      "pfad": "/#/week",
+      "schema": "light",
+      "breite": 390,
+      "hoehe": 844,
+      "mobil": true
+    },
+    {
+      "name": "mobil-dunkel",
+      "pfad": "/#/week",
+      "schema": "dark",
+      "breite": 390,
+      "hoehe": 844,
+      "mobil": true
+    }
+  ]
+}

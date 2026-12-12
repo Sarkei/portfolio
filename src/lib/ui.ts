@@ -1,7 +1,17 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 export type Theme = 'light' | 'dark';
 const KEY = 'portfolio.theme';
+
+/**
+ * Das aktive Design, damit Bilder und Vorschauen passend gewählt werden können.
+ * Der Umschalter sitzt in App; alles darunter liest nur.
+ */
+export const ThemaKontext = createContext<Theme>('light');
+
+export function useThema(): Theme {
+  return useContext(ThemaKontext);
+}
 
 function preferred(): Theme {
   const stored = localStorage.getItem(KEY);

@@ -1,0 +1,45 @@
+{
+  "basis": "https://darts.nas-timgreen.com",
+  "aus": "/app/.tmp-shots/bilder/darts",
+  "themeSchluessel": "darts-theme",
+  "login": {
+    "pfad": "/api/auth/demo",
+    "methode": "POST",
+    "tokenFeld": "token",
+    "tokenSchluessel": "darts.token"
+  },
+  "faelle": [
+    {
+      "name": "desktop-hell",
+      "pfad": "/",
+      "schema": "light",
+      "breite": 1440,
+      "hoehe": 900,
+      "mobil": false
+    },
+    {
+      "name": "desktop-dunkel",
+      "pfad": "/",
+      "schema": "dark",
+      "breite": 1440,
+      "hoehe": 900,
+      "mobil": false
+    },
+    {
+      "name": "mobil-hell",
+      "pfad": "/",
+      "schema": "light",
+      "breite": 390,
+      "hoehe": 844,
+      "mobil": true
+    },
+    {
+      "name": "mobil-dunkel",
+      "pfad": "/",
+      "schema": "dark",
+      "breite": 390,
+      "hoehe": 844,
+      "mobil": true
+    }
+  ]
+}

@@ -1,5 +1,23 @@
 # Änderungen
 
+## 2.1.0 — 2026-12-13
+
+**Neu**
+- Projektbilder in beiden Designs: jedes Projekt liegt als helles und dunkles Bildschirmfoto vor,
+  Karten und Detailseiten zeigen die Fassung, die zum gewählten Design passt (`ProjektBild`,
+  Theme über `ThemaKontext`). 32 neue Bilder aus den laufenden Instanzen, je Desktop 1440×900
+  und Mobil 390×844.
+- Fassungsnummer im Fuß („Fassung 2.1.0") — damit lässt sich am Gerät sofort erkennen, ob die
+  ausgelieferte Seite geladen ist oder noch ein alter Stand im Zwischenspeicher liegt.
+- `scripts/bilder/<projekt>.json` und `scripts/bilder-bauen.sh`: der Weg zu den Bildern ist
+  wiederholbar (Aufnahme über `/host/opencode/tools/shots.cjs`, Umrechnung auf WebP).
+
+**Geändert**
+- Einstiegsseite wird mit `Cache-Control: no-store` ausgeliefert. `no-cache` genügt manchen
+  Browsern nicht: nach einem Deploy blieb dort das alte Gerüst stehen (Befund vom 2026-12-12).
+- Alte Einzelbilder und die ungenutzten PNG-Originale in `public/shots/full` entfernt
+  (1,4 MB Ballast, nirgends referenziert).
+
 ## 2.0.1 — 2026-12-12
 
 **Geändert**

@@ -1,0 +1,43 @@
+{
+  "basis": "https://mitfahr.nas-timgreen.com",
+  "aus": "/app/.tmp-shots/bilder/mitfahr",
+  "themeSchluessel": "design.theme",
+  "login": {
+    "pfad": "/api/auth/demo",
+    "methode": "GET"
+  },
+  "faelle": [
+    {
+      "name": "desktop-hell",
+      "pfad": "/",
+      "schema": "light",
+      "breite": 1440,
+      "hoehe": 900,
+      "mobil": false
+    },
+    {
+      "name": "desktop-dunkel",
+      "pfad": "/",
+      "schema": "dark",
+      "breite": 1440,
+      "hoehe": 900,
+      "mobil": false
+    },
+    {
+      "name": "mobil-hell",
+      "pfad": "/",
+      "schema": "light",
+      "breite": 390,
+      "hoehe": 844,
+      "mobil": true
+    },
+    {
+      "name": "mobil-dunkel",
+      "pfad": "/",
+      "schema": "dark",
+      "breite": 390,
+      "hoehe": 844,
+      "mobil": true
+    }
+  ]
+}

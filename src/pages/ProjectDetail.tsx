@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { projects } from '../data/projects';
 import { Cover } from '../components/Cover';
+import { ProjektBild } from '../components/ProjektBild';
 import { gehe, zurueck } from '../lib/route';
 
 const statusText = { live: 'läuft live', intern: 'intern betrieben', archiv: 'Archiv' } as const;
@@ -62,14 +63,23 @@ export function ProjectDetail({ id }: { id: string }) {
       <div className="galerie reveal">
         <figure className="schuss" style={{ margin: 0 }}>
           {projekt.shots?.desktop ? (
-            <img src={projekt.shots.desktop} alt={`${projekt.title}, Desktopansicht`} />
+            <ProjektBild
+              hell={projekt.shots.desktop}
+              dunkel={projekt.shots.desktopDunkel}
+              alt={`${projekt.title}, Desktopansicht`}
+              eile
+            />
           ) : (
             <Cover project={projekt} />
           )}
         </figure>
         {projekt.shots?.mobile && (
           <figure className="schuss schuss--mobil" style={{ margin: 0 }}>
-            <img src={projekt.shots.mobile} alt={`${projekt.title}, Mobilansicht`} />
+            <ProjektBild
+              hell={projekt.shots.mobile}
+              dunkel={projekt.shots.mobileDunkel}
+              alt={`${projekt.title}, Mobilansicht`}
+            />
           </figure>
         )}
       </div>

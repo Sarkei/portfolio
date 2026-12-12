@@ -105,8 +105,20 @@ node scripts/screenshots.mjs                                   # Live-Seite
 BASIS=http://localhost:4173 node scripts/screenshots.mjs       # gegen `npm run preview`
 ```
 
-Die Bilder in `docs/bilder/` sind Aufnahmen ohne Zuschnitt; die Kacheln in `public/shots/` sind
-die zugeschnittenen Fassungen für die Projektkarten.
+Die Bilder in `docs/bilder/` sind Aufnahmen ohne Zuschnitt.
+
+Die Projektkacheln in `public/shots/` liegen je Projekt in **hell und dunkel** vor
+(`<projekt>-desktop-hell.webp`, `-desktop-dunkel.webp`, `-mobil-hell.webp`, `-mobil-dunkel.webp`).
+Die Seite zeigt die Fassung, die zum gewählten Design passt. Neu aufnehmen:
+
+```bash
+bash scripts/bilder-bauen.sh            # alle Projekte
+bash scripts/bilder-bauen.sh darts kita # einzelne
+```
+
+Aufgenommen wird über `shots.cjs` aus den Werkzeugen des Stacks: jede App meldet sich mit ihrem
+Demo-Konto an, das Theme wird vor dem Bild gesetzt. Zuschnitt und Umrechnung auf WebP (Qualität 82)
+macht derselbe Lauf. Konfiguration je Projekt: `scripts/bilder/<projekt>.json`.
 
 ## Grenzen
 

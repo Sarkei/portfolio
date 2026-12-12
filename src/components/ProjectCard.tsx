@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { Cover } from './Cover';
+import { ProjektBild } from './ProjektBild';
 
 const statusText: Record<Project['status'], string> = {
   live: 'läuft live',
@@ -13,7 +14,11 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
     <button className="pkarte reveal" onClick={onOpen} aria-label={`${project.title} — Details`}>
       <div className="pkarte__bild">
         {project.shots?.desktop ? (
-          <img src={project.shots.desktop} alt={`${project.title}, Desktopansicht`} loading="lazy" />
+          <ProjektBild
+            hell={project.shots.desktop}
+            dunkel={project.shots.desktopDunkel}
+            alt={`${project.title}, Desktopansicht`}
+          />
         ) : (
           <Cover project={project} compact />
         )}

@@ -1,6 +1,16 @@
 export type Category = 'web' | 'game' | 'bot';
 
-export type Shot = { desktop?: string; mobile?: string };
+/**
+ * Bildschirmfotos je Projekt. Jedes Bild gibt es in hell und dunkel, damit die
+ * Vorschau zum gewählten Design der Seite passt. Spiele und der Bot haben nur
+ * eine Ansicht — dort bleibt `desktop` die einzige Quelle.
+ */
+export type Shot = {
+  desktop?: string;
+  desktopDunkel?: string;
+  mobile?: string;
+  mobileDunkel?: string;
+};
 
 export type Project = {
   id: string;
@@ -64,7 +74,12 @@ export const projects: Project[] = [
       { label: 'Rollen', value: '3' },
       { label: 'Live seit', value: '2026' },
     ],
-    shots: { desktop: '/shots/meal-desktop.webp', mobile: '/shots/meal-mobile.webp' },
+    shots: {
+      desktop: '/shots/meal-desktop-hell.webp',
+      desktopDunkel: '/shots/meal-desktop-dunkel.webp',
+      mobile: '/shots/meal-mobil-hell.webp',
+      mobileDunkel: '/shots/meal-mobil-dunkel.webp',
+    },
     demo: 'https://meal-planner.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/meal-planner',
     coverIcon: 'calendar',
@@ -95,7 +110,12 @@ export const projects: Project[] = [
       { label: 'Startpunkte', value: '301–1001' },
       { label: 'Kameras', value: '1–2' },
     ],
-    shots: { desktop: '/shots/darts-desktop.webp', mobile: '/shots/darts-mobile.webp' },
+    shots: {
+      desktop: '/shots/darts-desktop-hell.webp',
+      desktopDunkel: '/shots/darts-desktop-dunkel.webp',
+      mobile: '/shots/darts-mobil-hell.webp',
+      mobileDunkel: '/shots/darts-mobil-dunkel.webp',
+    },
     demo: 'https://demo-darts.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/darts-tracker',
     coverIcon: 'target',
@@ -125,7 +145,12 @@ export const projects: Project[] = [
       { label: 'Tankpreis', value: 'live' },
       { label: 'Kosten', value: 'pro Kopf' },
     ],
-    shots: { desktop: '/shots/mitfahr-desktop.webp', mobile: '/shots/mitfahr-mobile.webp' },
+    shots: {
+      desktop: '/shots/mitfahr-desktop-hell.webp',
+      desktopDunkel: '/shots/mitfahr-desktop-dunkel.webp',
+      mobile: '/shots/mitfahr-mobil-hell.webp',
+      mobileDunkel: '/shots/mitfahr-mobil-dunkel.webp',
+    },
     demo: 'https://mitfahr.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/tankpreis-rechner',
     coverIcon: 'car',
@@ -155,7 +180,12 @@ export const projects: Project[] = [
       { label: 'Formate', value: '15+' },
       { label: 'Suche', value: 'Volltext' },
     ],
-    shots: { desktop: '/shots/edu-desktop.webp', mobile: '/shots/edu-mobile.webp' },
+    shots: {
+      desktop: '/shots/edu-desktop-hell.webp',
+      desktopDunkel: '/shots/edu-desktop-dunkel.webp',
+      mobile: '/shots/edu-mobil-hell.webp',
+      mobileDunkel: '/shots/edu-mobil-dunkel.webp',
+    },
     demo: 'https://demo-education.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/education-planner',
     coverIcon: 'folder',
@@ -185,7 +215,12 @@ export const projects: Project[] = [
       { label: 'Sprachen', value: 'DE / EN' },
     ],
     repo: 'https://github.com/Sarkei/kita-planner',
-    shots: { desktop: '/shots/kita-desktop.webp', mobile: '/shots/kita-mobile.webp' },
+    shots: {
+      desktop: '/shots/kita-desktop-hell.webp',
+      desktopDunkel: '/shots/kita-desktop-dunkel.webp',
+      mobile: '/shots/kita-mobil-hell.webp',
+      mobileDunkel: '/shots/kita-mobil-dunkel.webp',
+    },
     demo: 'https://demo-kita.nas-timgreen.com/',
     coverIcon: 'sparkles',
   },
@@ -215,7 +250,12 @@ export const projects: Project[] = [
       { label: 'Export', value: 'JSON/CSV' },
     ],
     repo: 'https://github.com/Sarkei/fitness-tracker',
-    shots: { desktop: '/shots/fitness-desktop.webp', mobile: '/shots/fitness-mobile.webp' },
+    shots: {
+      desktop: '/shots/fitness-desktop-hell.webp',
+      desktopDunkel: '/shots/fitness-desktop-dunkel.webp',
+      mobile: '/shots/fitness-mobil-hell.webp',
+      mobileDunkel: '/shots/fitness-mobil-dunkel.webp',
+    },
     demo: 'https://demo-fitness.nas-timgreen.com/',
     coverIcon: 'dumbbell',
   },
@@ -244,7 +284,12 @@ export const projects: Project[] = [
       { label: 'Widgets', value: '2' },
       { label: 'Live-Takt', value: '15 s' },
     ],
-    shots: { desktop: '/shots/eishockey-desktop.webp', mobile: '/shots/eishockey-mobile.webp' },
+    shots: {
+      desktop: '/shots/eishockey-desktop-hell.webp',
+      desktopDunkel: '/shots/eishockey-desktop-dunkel.webp',
+      mobile: '/shots/eishockey-mobil-hell.webp',
+      mobileDunkel: '/shots/eishockey-mobil-dunkel.webp',
+    },
     demo: 'https://eishockey.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/icehockey',
     coverIcon: 'trophy',
@@ -276,7 +321,12 @@ export const projects: Project[] = [
       { label: 'Spieler', value: '2 – 20' },
       { label: 'Plattformen', value: '3' },
     ],
-    shots: { desktop: '/shots/score-desktop.webp', mobile: '/shots/score-mobile.webp' },
+    shots: {
+      desktop: '/shots/score-desktop-hell.webp',
+      desktopDunkel: '/shots/score-desktop-dunkel.webp',
+      mobile: '/shots/score-mobil-hell.webp',
+      mobileDunkel: '/shots/score-mobil-dunkel.webp',
+    },
     demo: 'https://score.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/score',
     coverIcon: 'gamepad',
