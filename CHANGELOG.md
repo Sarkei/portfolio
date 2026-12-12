@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.0.1 — 2026-12-12
+
+**Geändert**
+- ScoreTab-Kachel und Detailseite auf den neuen Stand: Beschreibung, Funktionsliste
+  (Gerüst, echte Adressen, Offline, Selbst-Update) und Kennzahlen (6 Bereiche, 2–20 Spieler,
+  3 Plattformen). Neue Bilder aus der umgebauten App (hell, 1440×900 und 390×844).
+
 ## 2.0.0 — 2026-12-12
 
 Kompletter Umbau der Gestaltung und Navigation.
