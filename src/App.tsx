@@ -66,7 +66,7 @@ export default function App() {
       <aside className="sidebar">
         <div className="bahn">
           <button className="bahn__person" onClick={() => gehe({ name: 'start' })}>
-            <img className="bahn__bild" src="/portrait-128.png" alt="Porträt von Tim Nagraszus" width={44} height={44} />
+            <img className="bahn__bild" src="/portrait-96.webp" alt="Porträt von Tim Nagraszus" width={44} height={44} decoding="async" />
             <span>
               <span className="bahn__name">{person.name}</span>
               <span className="bahn__rolle">Anwendungsentwicklung</span>
@@ -114,7 +114,7 @@ export default function App() {
           onClick={() => gehe({ name: 'start' })}
           style={{ border: 0, background: 'none', padding: 0, cursor: 'pointer', color: 'inherit' }}
         >
-          <img className="bahn__bild" src="/portrait-128.png" alt="" width={32} height={32} style={{ width: 32, height: 32 }} />
+          <img className="bahn__bild" src="/portrait-96.webp" alt="" width={32} height={32} style={{ width: 32, height: 32 }} decoding="async" />
           <span className="marke__text">
             <span className="marke__name">{person.name}</span>
             <span className="marke__rolle">Anwendungsentwicklung</span>

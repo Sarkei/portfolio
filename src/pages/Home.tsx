@@ -55,7 +55,17 @@ export function Home() {
         </div>
 
         <figure className="hero__bild reveal" style={{ margin: 0 }}>
-          <img className="hero__portrait" src="/portrait-512.png" alt="Tim Nagraszus" width={340} height={425} />
+          <img
+            className="hero__portrait"
+            src="/portrait-720.webp"
+            srcSet="/portrait-360.webp 360w, /portrait-720.webp 720w"
+            sizes="(max-width: 760px) 88vw, 380px"
+            alt="Tim Nagraszus"
+            width={340}
+            height={425}
+            fetchPriority="high"
+            decoding="async"
+          />
           <figcaption className="hero__bildunterschrift">
             <span>Haidholzen, Oberbayern</span>
             <span>{person.updated}</span>

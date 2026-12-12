@@ -92,7 +92,7 @@ export function About() {
         <aside className="reveal">
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--raum-3)', marginBottom: 'var(--raum-4)' }}>
             <img
-              src="/portrait-128.png"
+              src="/portrait-128.webp"
               alt="Tim Nagraszus"
               width={64}
               height={64}
