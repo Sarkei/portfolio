@@ -130,8 +130,15 @@ export function ProjectDetail({ id }: { id: string }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--raum-2)' }}>
               {projekt.demo && (
                 <a className="btn btn--primar" href={projekt.demo} target="_blank" rel="noreferrer">
-                  Demo öffnen <ExternalLink size={15} />
+                  {projekt.demoArt === 'live' ? 'Anwendung öffnen' : 'Demo öffnen'} <ExternalLink size={15} />
                 </a>
+              )}
+              {projekt.demo && (
+                <p className="leise" style={{ fontSize: 'var(--text-s)' }}>
+                  {projekt.demoArt === 'live'
+                    ? 'Die öffentliche Anwendung — ohne Anmeldung, mit den laufenden Daten.'
+                    : 'Öffnet sich mit einem Beispielkonto, ohne Anmeldung. Eingaben treffen nur die Demodaten.'}
+                </p>
               )}
               {projekt.repo && (
                 <a className="btn btn--zweit" href={projekt.repo} target="_blank" rel="noreferrer">

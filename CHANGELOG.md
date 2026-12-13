@@ -1,5 +1,16 @@
 # Änderungen
 
+## 2.1.1 — 2026-12-13
+
+**Geändert**
+- **Demo-Links zeigen auf die Demo-Instanzen.** Meal Planner und MitFahr führten auf die
+  Produktivadressen und damit auf die Anmeldemaske; Eishockey ebenso. Jetzt: `demo-mealplanner`,
+  `demo-mitfahr`, `eishockey…?demo=1`. ScoreTab ist keine Demo und heißt deshalb „Anwendung öffnen".
+  Unter dem Knopf steht, was einen erwartet (Beispielkonto oder laufende Daten).
+- Projektbilder für Meal Planner, Eishockey und Budget Tracker neu aufgenommen — Eishockey zeigte
+  vorher die Anmeldemaske, Meal Planner eine leere Woche. Dazu ein Stempel `?v=` an den Bildern,
+  damit die Cloudflare-Kante nicht bis zu eine Stunde das alte Bild hält.
+
 ## 2.1.0 — 2026-12-13
 
 **Neu**

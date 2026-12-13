@@ -2,6 +2,12 @@
   "basis": "https://eishockey.nas-timgreen.com",
   "aus": "/app/.tmp-shots/bilder/eishockey",
   "themeSchluessel": "icehockey.theme",
+  "login": {
+    "pfad": "/api/konto/demo?demo=1",
+    "methode": "GET",
+    "tokenFeld": "token",
+    "tokenSchluessel": "icehockey.token"
+  },
   "faelle": [
     {
       "name": "desktop-hell",

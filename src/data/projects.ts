@@ -28,6 +28,8 @@ export type Project = {
   shots?: Shot;
   repo?: string;
   demo?: string;
+  /** 'demo' = Beispieldaten ohne Anmeldung, 'live' = echte Anwendung ohne Login. */
+  demoArt?: 'demo' | 'live';
   coverIcon:
     | 'calendar'
     | 'target'
@@ -80,7 +82,7 @@ export const projects: Project[] = [
       mobile: '/shots/meal-mobil-hell.webp',
       mobileDunkel: '/shots/meal-mobil-dunkel.webp',
     },
-    demo: 'https://meal-planner.nas-timgreen.com/',
+    demo: 'https://demo-mealplanner.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/meal-planner',
     coverIcon: 'calendar',
   },
@@ -151,7 +153,7 @@ export const projects: Project[] = [
       mobile: '/shots/mitfahr-mobil-hell.webp',
       mobileDunkel: '/shots/mitfahr-mobil-dunkel.webp',
     },
-    demo: 'https://mitfahr.nas-timgreen.com/',
+    demo: 'https://demo-mitfahr.nas-timgreen.com/',
     repo: 'https://github.com/Sarkei/tankpreis-rechner',
     coverIcon: 'car',
   },
@@ -290,7 +292,7 @@ export const projects: Project[] = [
       mobile: '/shots/eishockey-mobil-hell.webp',
       mobileDunkel: '/shots/eishockey-mobil-dunkel.webp',
     },
-    demo: 'https://eishockey.nas-timgreen.com/',
+    demo: 'https://eishockey.nas-timgreen.com/?demo=1',
     repo: 'https://github.com/Sarkei/icehockey',
     coverIcon: 'trophy',
   },
@@ -328,6 +330,7 @@ export const projects: Project[] = [
       mobileDunkel: '/shots/score-mobil-dunkel.webp',
     },
     demo: 'https://score.nas-timgreen.com/',
+    demoArt: 'live',
     repo: 'https://github.com/Sarkei/score',
     coverIcon: 'gamepad',
   },
@@ -356,7 +359,12 @@ export const projects: Project[] = [
       { label: 'Betrieb', value: 'self-hosted' },
     ],
     repo: 'https://github.com/Sarkei/budget-tracker',
-    shots: { desktop: '/shots/budget-desktop.webp', mobile: '/shots/budget-mobile.webp' },
+    shots: {
+      desktop: '/shots/budget-desktop-hell.webp',
+      desktopDunkel: '/shots/budget-desktop-dunkel.webp',
+      mobile: '/shots/budget-mobil-hell.webp',
+      mobileDunkel: '/shots/budget-mobil-dunkel.webp',
+    },
     demo: 'https://demo-budget.nas-timgreen.com/',
     coverIcon: 'wallet',
   },

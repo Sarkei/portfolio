@@ -12,7 +12,7 @@ export function Projects() {
     return [...gefiltert].sort((a, b) => b.year.localeCompare(a.year));
   }, [aktiv]);
 
-  const mitBild = projects.filter((p) => p.shots?.desktop).length;
+  const mitZugang = projects.filter((p) => p.demo).length;
 
   return (
     <div className="seite">
@@ -47,8 +47,9 @@ export function Projects() {
       </div>
 
       <p className="leise" style={{ fontSize: 'var(--text-s)', maxWidth: '42rem' }}>
-        {mitBild} von {projects.length} Projekten haben laufende Demo-Zugänge. Wo nur Bilder stehen, läuft
-        die Anwendung intern — der Stand ist derselbe.
+        {mitZugang} von {projects.length} Projekten lassen sich direkt öffnen — als Demo mit Beispieldaten
+        oder als laufende Anwendung. Wo nur Bilder stehen, läuft das Projekt intern; die Aufnahmen stammen
+        aus den laufenden Instanzen.
       </p>
     </div>
   );
