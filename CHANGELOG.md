@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.1.2 — 2026-12-13
+
+**Geändert**
+- Projektbilder für MitFahr, ScoreTab, Kita, Education und Darts neu aufgenommen: die untere
+  Navigationsleiste dieser fünf Apps ist jetzt dieselbe schwebende Pille wie in Fitness, Meal
+  und Eishockey. Das Portfolio zeigte dort noch die alte flache Leiste.
+
 ## 2.1.1 — 2026-12-13
 
 **Geändert**

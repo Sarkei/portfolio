@@ -5,7 +5,7 @@ import { useThema } from '../lib/ui';
  * neu aufgenommen wird; ohne Stempel zeigt die Cloudflare-Kante bis zu eine
  * Stunde das alte. Beim Neuaufnehmen der Bilder hochzählen.
  */
-const BILDSTAND = '20261213';
+const BILDSTAND = '20261213b';
 
 /**
  * Bildschirmfoto, das dem Design der Seite folgt.
